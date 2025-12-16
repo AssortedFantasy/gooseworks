@@ -44,10 +44,13 @@ I have a lot of interests in various fields, listed below:
 * Gardening
 * Weightlifting
 * Stock Trading
-* Politics
+* Geopolitics
 * Sustainability and Environmentalism
 * Societal Collapse
 
 
 I spend a ton of time on websites like Wikipedia, Reddit, Hacker News, GitHub, and Youtube.
+
+Also of course listening to a ton of Podcasts.
+
 Always love to learn new things and explore new ideas!
