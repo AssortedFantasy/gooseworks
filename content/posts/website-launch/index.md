@@ -1,9 +1,10 @@
 ---
 title: "Website Launch"
+created: 2025-08-25
 date: 2025-08-25T12:05:53-04:00
 draft: false
+aliases: ["/posts/2025/08/25/website-launch/"]
 description: ""
-summary: " "
 tags: []
 ---
 

@@ -1,10 +1,9 @@
+{{- $today := time.Format "2006-01-02" .Date -}}
 ---
 title: "{{ replace .File.ContentBaseName "-" " " | title }}"
-date: {{ .Date }}
-publishDate: {{ .Date }}
+created: {{ $today }}
+date: {{ $today }}
 draft: true
 description: ""
 tags: []
 ---
-
-Enter your post content here.

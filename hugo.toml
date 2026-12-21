@@ -2,9 +2,6 @@ baseURL = 'https://gooseworks.ca/'
 locale = 'en-CA'
 title = 'Gooseworks'
 
-# For lastMod
-enableGitInfo = true
-
 # Content and taxonomies
 [taxonomies]
   tag = "tags"
@@ -35,9 +32,12 @@ enableGitInfo = true
     style = "github"
     lineNos = true
 
-# Front matter configuration
+# Changing the title or editing the article leaves its URL alone.
+[permalinks.page]
+  posts = "/posts/:year/:contentbasename/"
+
 [frontmatter]
-  date = ["date", "publishDate"]
-  lastMod = ["lastmod", ":git"]
-  publishDate = ["publishDate", "date"]
+  date = ["date", "created"]
+  publishDate = ["date"]
+  lastmod = ["lastmod", "date", "created"]
 

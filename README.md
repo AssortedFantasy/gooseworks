@@ -1,7 +1,7 @@
 # gooseworks
 
-Personal website built with Hugo. See [SETUP.md](SETUP.md) for the pinned
-Hugo release, local previews and publishing.
+Personal website built with Hugo. See [WRITING.md](WRITING.md) to start
+and publish a post or [SETUP.md](SETUP.md) for Hugo and deployment.
 
 # TODO
 - [X] Start using hugo

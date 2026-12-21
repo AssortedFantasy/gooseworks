@@ -1,31 +1,25 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-# Check if post name is provided
-if [ -z "$1" ]; then
-    echo "Usage: $0 <post-name>"
-    echo "Example: $0 my-awesome-post"
+if [[ $# != 1 || ! ${1:-} =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+    echo "Usage: ./new_post.sh my-post (lowercase letters, numbers and hyphens)" >&2
     exit 1
 fi
 
-# Create the post path
-POST_PATH="posts/$(date +%Y)/$(date +%m)/$(date +%d)/$1"
-FULL_PATH="content/$POST_PATH/index.md"
+cd "$(dirname "$0")"
+slug=$1
+echo "Create a draft from archetypes/posts/index.md"
+cmd=(./hugo new "posts/$slug")
+echo "$ ${cmd[*]}"
+"${cmd[@]}"
 
-# Check if the post already exists
-if [ -f "$FULL_PATH" ]; then
-    echo "Error: Post already exists at $FULL_PATH"
-    echo "Choose a different post name or delete the existing post first."
-    exit 1
-fi
+cat <<GUIDE
 
-# Create the new post
-echo "Creating new post: $POST_PATH"
-./hugo new "$POST_PATH/index.md"
+Edit content/posts/$slug/index.md. Put images beside it.
 
-if [ $? -eq 0 ]; then
-    echo "✓ Post created successfully!"
-    echo "📝 Edit: $FULL_PATH"
-else
-    echo "✗ Failed to create post"
-    exit 1
-fi
+Preview drafts with
+  ./hugo server -D
+
+When publishing, set date to the publication day and draft to false.
+Leave created alone. See WRITING.md for the full checklist.
+GUIDE

@@ -11,7 +11,7 @@ coreutils. From the repository root, run
 ```
 
 Open http://localhost:1313/. Use `--port 1314` for a second worktree.
-Omit `-D` to hide drafts. To start a draft, run `./new_post.sh my-post`.
+Omit `-D` to hide drafts. See [WRITING.md](WRITING.md) for the post workflow.
 
 Use `./hugo` for this project. It reads [.hugo-version](.hugo-version) and
 downloads the official Linux amd64 archive on first use. It verifies the
