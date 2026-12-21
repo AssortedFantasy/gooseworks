@@ -20,10 +20,6 @@ enableGitInfo = true
     url = "/about/"
     weight = 4
 
-# Pagination
-paginate = 20
-paginatePath = "page"
-
 # Markup configuration
 [markup]
   [markup.goldmark]

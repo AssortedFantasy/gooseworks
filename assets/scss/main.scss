@@ -264,7 +264,7 @@ h2 { font-size: 1.5rem; }
       border-spacing: 0 0.15em;
       border-collapse: separate;
     }
-    
+
     math mtd {
       padding: 0.2em 0;
     }
@@ -294,7 +294,7 @@ table {
   font-size: 1rem;
   overflow-x: auto;
   display: block;
-  
+
   @media (min-width: 640px) {
     display: table;
   }
@@ -318,5 +318,3 @@ tr:nth-child(even) {
 
 // Utilities
 .search-container { display: none; }
-
-
