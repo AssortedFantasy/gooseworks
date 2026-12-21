@@ -1,0 +1,7 @@
+{{ $file := .Get 0 }}
+{{ $res := .Page.Resources.GetMatch $file }}
+{{ with $res }}
+  {{ .Content | safeHTML }}
+{{ else }}
+  {{ errorf "File %s not found in %s" $file .Page.File.Path }}
+{{ end }}

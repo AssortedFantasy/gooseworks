@@ -240,8 +240,33 @@ h2 { font-size: 1.5rem; }
     img {
       max-width: 100%;
       height: auto;
-      border-radius: 8px;
-      margin: 2em 0;
+      display: block;
+      margin: 1em auto;
+    }
+
+    .img-row {
+      > p {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        margin: 0;
+      }
+    }
+
+    // Math
+    math[display="block"] {
+      margin-bottom: 1.5em;
+    }
+
+    // Increase spacing in aligned math blocks
+    math mtable {
+      border-spacing: 0 0.15em;
+      border-collapse: separate;
+    }
+    
+    math mtd {
+      padding: 0.2em 0;
     }
   }
 }
@@ -261,6 +286,37 @@ h2 { font-size: 1.5rem; }
   }
 }
 
+// Tables
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 1rem;
+  overflow-x: auto;
+  display: block;
+  
+  @media (min-width: 640px) {
+    display: table;
+  }
+}
+
+th, td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border: 1px solid $border-color;
+}
+
+th {
+  background-color: darken($bg-color, 3%);
+  font-weight: 600;
+  color: $heading-color;
+}
+
+tr:nth-child(even) {
+  background-color: darken($card-bg, 1%);
+}
+
 // Utilities
 .search-container { display: none; }
+
 
