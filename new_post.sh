@@ -6,20 +6,50 @@ if [[ $# != 1 || ! ${1:-} =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
     exit 1
 fi
 
+# Print commands exactly as you could type them in Bash.
+run() {
+    printf '$'
+    printf ' %q' "$@"
+    printf '\n'
+    "$@"
+}
+
+unset CDPATH
 cd "$(dirname "$0")"
 slug=$1
-echo "Create a draft from archetypes/posts/index.md"
-cmd=(./hugo new "posts/$slug")
-echo "$ ${cmd[*]}"
-"${cmd[@]}"
+branch="post/$slug"
+worktree="../gooseworks-$slug"
+post="content/posts/$slug"
 
+if [[ -e $post || -L $post ]]; then
+    echo "$post already exists in this checkout." >&2
+    exit 1
+fi
+if [[ -e $worktree || -L $worktree ]] || git show-ref --verify --quiet "refs/heads/$branch"; then
+    echo "$branch or $worktree already exists. Check git worktree list and git branch." >&2
+    exit 1
+fi
+
+echo "Create a branch and a separate working directory from the current commit."
+run git worktree add -b "$branch" "$worktree" HEAD
+run cd "$worktree"
+
+echo "Create the draft from archetypes/posts/index.md."
+if ! run ./hugo new "posts/$slug"; then
+    printf 'The worktree is still available. To retry after fixing the error, run\n  cd %q\n  ./hugo new posts/%s\n' "$PWD" "$slug" >&2
+    exit 1
+fi
+
+printf '\nEnter the new worktree in your terminal and preview drafts.\n  cd %q\n' "$PWD"
 cat <<GUIDE
-
-Edit content/posts/$slug/index.md. Put images beside it.
-
-Preview drafts with
   ./hugo server -D
 
+Edit $post/index.md. To save a draft locally, run
+  git status
+  git add -- $post
+  git diff --cached --stat
+  git commit -m "Draft $slug"
+
 When publishing, set date to the publication day and draft to false.
-Leave created alone. See WRITING.md for the full checklist.
+Leave created alone. See WRITING.md for review, merge and push commands.
 GUIDE
