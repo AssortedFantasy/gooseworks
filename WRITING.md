@@ -42,8 +42,10 @@ Open http://localhost:1313/. The `-D` flag includes drafts. Add
 `--port 1314` if another preview is using port 1313.
 
 Edit `content/posts/my-post/index.md`. Put images beside it and link them
-with `![Diagram](diagram.svg)`. Files in this folder can become public
-with the post.
+with `![Diagram](diagram.svg)`. Put two images on consecutive lines with
+no blank line between them to display them side by side when space allows.
+Hugo publishes referenced images and leaves unused bundle files out of the
+site. Check direct download links in the build before publishing.
 
 ## Save a draft locally
 

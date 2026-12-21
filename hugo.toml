@@ -2,35 +2,31 @@ baseURL = 'https://gooseworks.ca/'
 locale = 'en-CA'
 title = 'Gooseworks'
 
-# Content and taxonomies
 [taxonomies]
   tag = "tags"
 
-# Menu configuration
-[menu]
-  [[menu.main]]
-    name = "Tags"
-    url = "/tags/"
-    weight = 3
-  [[menu.main]]
-    name = "About"
-    url = "/about/"
-    weight = 4
+[[menus.main]]
+  name = "Tags"
+  pageRef = "/tags"
+  weight = 1
 
-# Markup configuration
-[markup]
-  [markup.goldmark]
-    [markup.goldmark.renderer]
-      unsafe = true
-    [markup.goldmark.extensions]
-      [markup.goldmark.extensions.passthrough]
-        enable = true
-        [markup.goldmark.extensions.passthrough.delimiters]
-          block = [['\[', '\]'], ['$$', '$$']]
-          inline = [['\(', '\)'], ['$', '$']]
-  [markup.highlight]
-    style = "github"
-    lineNos = true
+[[menus.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 2
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['\[', '\]'], ['$$', '$$']]
+    inline = [['\(', '\)'], ['$', '$']]
+
+[markup.highlight]
+  style = "github"
+  lineNos = true
 
 # Changing the title or editing the article leaves its URL alone.
 [permalinks.page]
@@ -41,3 +37,9 @@ title = 'Gooseworks'
   publishDate = ["date"]
   lastmod = ["lastmod", "date", "created"]
 
+# Publish resources resolved by Hugo, leaving generators and unused files out.
+[[cascade]]
+  [cascade.target]
+    path = "/posts/**"
+  [cascade.build]
+    publishResources = false

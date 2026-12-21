@@ -1,7 +1,0 @@
-{{ $file := .Get 0 }}
-{{ $res := resources.Get (path.Join "tables" (path.Base $file)) }}
-{{ with $res }}
-  {{ .Content | safeHTML }}
-{{ else }}
-  {{ errorf "Table %s missing from assets/tables (referenced by %s)" $file .Page.File.Path }}
-{{ end }}

@@ -1,0 +1,2 @@
+{{- /* Keep /index.xml as a mirror of the posts feed for existing subscribers. */ -}}
+{{- template "rss.xml" (site.GetPage "/posts") -}}

@@ -1,7 +1,7 @@
 {{- $opts := dict "output" "mathml" "displayMode" (eq .Type "block") }}
 {{- with try (transform.ToMath .Inner $opts) }}
   {{- with .Err }}
-    {{- errorf "Unable to render mathematical markup to MathML using the transform.ToMath function. The KaTeX display engine threw the following error: %s: see %s." . $.Position }}
+    {{- errorf "Cannot render MathML at %s: %s" $.Position . }}
   {{- else }}
     {{- .Value }}
   {{- end }}

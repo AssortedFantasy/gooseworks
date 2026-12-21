@@ -1,0 +1,7 @@
+{{- /* Only include trusted HTML tables generated for this site. */ -}}
+{{- $file := path.Join "tables" (path.Base (.Get 0)) -}}
+{{- with resources.Get $file -}}
+  {{- .Content | safeHTML -}}
+{{- else -}}
+  {{- errorf "Missing assets/%s referenced at %s" $file $.Position -}}
+{{- end -}}

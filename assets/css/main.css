@@ -219,7 +219,8 @@ h2 {
   display: block;
   margin: 1em auto;
 }
-.post-single .post-content .img-row > p {
+/* Group consecutive images in a single Markdown paragraph. */
+.post-single .post-content p:has(> img + img) {
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -278,8 +279,4 @@ th {
 
 tr:nth-child(even) {
   background-color: #fcfcfc;
-}
-
-.search-container {
-  display: none;
 }

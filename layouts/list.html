@@ -1,0 +1,28 @@
+{{ define "main" }}
+{{ $pages := .RegularPages }}
+{{ if .IsHome }}
+    {{ $pages = where site.RegularPages "Section" "posts" }}
+    <h1>Latest Posts</h1>
+{{ else if eq .Kind "term" }}
+    <h1>Posts tagged with “{{ .Title }}”</h1>
+{{ else }}
+    <h1>{{ .Title }}</h1>
+{{ end }}
+
+{{ with .Content }}<div class="page-content">{{ . }}</div>{{ end }}
+
+<div class="post-list">
+    {{ range $pages }}
+    <article class="post-item">
+        <div class="post-item-header">
+            <h2 class="post-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+            {{ partial "post-tags.html" . }}
+            <time class="post-date" datetime="{{ .Date.Format "2006-01-02" }}">
+                {{ .Date.Format "Jan 2, 2006" }}
+            </time>
+        </div>
+        {{ with .Description }}<p class="post-summary">{{ . }}</p>{{ end }}
+    </article>
+    {{ end }}
+</div>
+{{ end }}
