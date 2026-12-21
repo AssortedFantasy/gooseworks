@@ -59,43 +59,59 @@ git commit -m "Draft my-post"
 Repeat as you write. The public GitHub repository exposes any branch you
 push, even when Hugo hides the draft from the website.
 
-## Publish by hand
+## Publish from the post worktree
 
 1. Set `date` to the publication day in `YYYY-MM-DD` format. Both dates
    start as the day you created the draft. Leave `created` alone.
 2. Set `draft: false`. Check the title, description and tags.
 3. Restart the preview with `./hugo server` and check the homepage.
-4. Commit the final edits using the commands above.
+4. Commit your final edits. Run `./publish.sh` from the post worktree.
 
-Review everything the branch would bring into `main`, including site changes.
+Use `./publish.sh --check` for a rehearsal. It fetches GitHub's `main`,
+checks that the branch is ready and builds into a temporary directory. It
+shows the publication date, URL, commits and file changes, then stops.
+The regular command runs the same checks and asks before pushing.
+
+Review **all** the commits. Any site work or earlier drafts in the branch
+history will also be public. If the date is earlier than today, type that date
+to confirm it's intentional. A future date, a dirty checkout or multiple
+edited posts will stop the script.
+
+### What the Git commands do
 
 ```sh
-git log --oneline main..HEAD
-git diff --stat main...HEAD
+git fetch origin main
+git log --oneline origin/main..HEAD
+git diff --stat origin/main HEAD
 ```
 
-When everything is ready, go back to the site checkout. Start with a clean
-working tree. The push sends the changes to GitHub. k8p checks `main` every
-ten minutes.
+`origin/main` tracks GitHub's last fetched commit. `HEAD` is your current
+post commit. If GitHub has moved ahead, run `git merge origin/main` in the
+post worktree, resolve any conflicts, preview again and rerun the script.
+
+After confirmation the script publishes with one command.
 
 ```sh
-cd ../gooseworks
-git status
-git switch main
-git pull --ff-only
-git merge --ff-only post/my-post
-git push origin main
+git push origin HEAD:main
 ```
 
-If the merge cannot fast-forward, stop before pushing. In the post worktree,
-run `git merge main`, resolve any conflicts, then preview and review again.
+This advances GitHub's `main` to the reviewed commit without switching
+worktrees. k8p checks for changes every ten minutes.
+
+If local `main` is idle, the script runs `git fetch . origin/main:main`.
+Here `.` means this repository. Git fast-forwards the local branch without
+checking it out. If `main` is open in another worktree, go there and run
+`git merge --ff-only origin/main` yourself.
 
 ## Clean up after publishing
 
-From the site checkout on `main`, remove the finished worktree and its
-merged branch. The article remains in `main`.
+Once you have verified the live post, return to the site checkout and
+remove the finished worktree and its merged branch. The article remains
+in `main`.
 
 ```sh
+cd ../gooseworks
+git switch main
 git worktree remove ../gooseworks-my-post
 git branch -d post/my-post
 ```

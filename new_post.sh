@@ -50,6 +50,9 @@ Edit $post/index.md. To save a draft locally, run
   git diff --cached --stat
   git commit -m "Draft $slug"
 
-When publishing, set date to the publication day and draft to false.
-Leave created alone. See WRITING.md for review, merge and push commands.
+To publish, set date and draft: false, then commit your final edits.
+  ./publish.sh --check
+  ./publish.sh
+
+See WRITING.md for the Git commands and cleanup.
 GUIDE
