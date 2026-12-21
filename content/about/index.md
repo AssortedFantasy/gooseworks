@@ -9,7 +9,7 @@ description: "About GooseWorks"
 
 Welcome to GooseWorks, my personal blog!
 This is a self-hosted website running on a home server.
-It's a Hugo static site hosted using Lighttpd on a GMKTek Mini PC.
+I build the site with Hugo and serve it with nginx on a GMKTek Mini PC.
 
 ## About Me
 

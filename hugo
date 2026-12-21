@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")"
+version=$(<.hugo-version)
+if [[ ! $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    echo "Invalid Hugo version in .hugo-version" >&2
+    exit 1
+fi
+
+# Share the official binary across worktrees, keeping each release separate.
+dir="$HOME/.local/share/gooseworks/hugo/$version"
+if [[ ! -x "$dir/hugo" ]]; then
+    if [[ $(uname -sm) != "Linux x86_64" ]]; then
+        echo "Automatic Hugo installation supports Linux x86_64 only." >&2
+        exit 1
+    fi
+    mkdir -p "$dir"
+    (
+        tmp=$(mktemp -d "$dir/download.XXXXXXXX")
+        trap 'rm -rf -- "$tmp"' EXIT
+        cd "$tmp"
+        url="https://github.com/gohugoio/hugo/releases/download/v$version"
+        archive="hugo_${version}_linux-amd64.tar.gz"
+        echo "Installing Hugo $version" >&2
+        curl -fsSL --retry 2 -O "$url/$archive"
+        curl -fsSL --retry 2 -o checksums "$url/hugo_${version}_checksums.txt"
+        sha256sum --check --ignore-missing --status checksums || {
+            echo "Hugo checksum verification failed" >&2
+            exit 1
+        }
+        tar -xzf "$archive" hugo
+        mv -T hugo "$dir/hugo"
+    )
+fi
+exec "$dir/hugo" "$@"

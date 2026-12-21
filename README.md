@@ -1,16 +1,13 @@
 # gooseworks
 
-Personal Website
+Personal website built with Hugo. See [SETUP.md](SETUP.md) for the pinned
+Hugo release, local previews and publishing.
 
 # TODO
-- [ ] Set up lighttpd
-- [ ] Set certbot
 - [X] Start using hugo
 - [ ] CC licensing
 - [ ] Images and styling
 - [ ] Blog posts
-- [ ] Information about setup
-- [ ] Fix pagination
 - [ ] Fix archives
 - [ ] Fix about page
 - [ ] Make search actually work

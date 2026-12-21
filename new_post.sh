@@ -20,7 +20,7 @@ fi
 
 # Create the new post
 echo "Creating new post: $POST_PATH"
-hugo new "$POST_PATH/index.md"
+./hugo new "$POST_PATH/index.md"
 
 if [ $? -eq 0 ]; then
     echo "✓ Post created successfully!"

@@ -1,35 +1,51 @@
-# Setup Instructions
+# Working on Gooseworks
 
-This document provides information for how to get the website up and running. In case I need to recreate it from scratch.
+## Preview a checkout
 
-## Requirements
+On Linux x86-64 (including Ubuntu on WSL), install Git, curl, tar and
+coreutils. From the repository root, run
 
-The site is running on an Ubuntu server using lighttpd. It uses Hugo for static site generation and Certbot for SSL certificates.
-
-```
-sudo apt update
-sudo apt install lighttpd
-sudo snap install --classic certbot
-sudo snap install hugo
+```sh
+./hugo version
+./hugo server -D
 ```
 
-## Hugo Setup
+Open http://localhost:1313/. Use `--port 1314` for a second worktree.
+Omit `-D` to hide drafts. To start a draft, run `./new_post.sh my-post`.
 
+Use `./hugo` for this project. It reads [.hugo-version](.hugo-version) and
+downloads the official Linux amd64 archive on first use. It verifies the
+release SHA-256 checksum before installing the binary under
+`~/.local/share/gooseworks/hugo/<version>/hugo`. Worktrees share that cache.
+Bare `hugo` still runs the system package. The site uses plain CSS.
+
+## Check a change
+
+Build both modes in fresh directories so stale drafts cannot affect the result.
+
+```sh
+./hugo --minify --panicOnWarning --destination "$(mktemp -d)"
+./hugo -D --panicOnWarning --destination "$(mktemp -d)"
 ```
-hugo new site . --force
+
+## Publishing and Hugo upgrades
+
+Every ten minutes, cron on k8p checks GitHub's `main`. For a new commit,
+`gooseworks_conf/scripts/gooseworks_update_build.sh` builds in a staging
+directory and syncs to nginx's web root after a successful build.
+Cloudflare Tunnel connects the public site to nginx. Local `public/` is
+never uploaded.
+
+To upgrade, change `.hugo-version` to an exact release (without a leading
+`v`), run the checks above and preview the site. Before pushing to `main`,
+copy the verified binary to the same versioned directory on k8p from WSL.
+
+```sh
+version=$(cat .hugo-version)
+dir=".local/share/gooseworks/hugo/$version"
+rsync -a --mkpath "$HOME/$dir/hugo" "k8p:$dir/"
 ```
 
-## Hugo Testing
-
-```
-hugo server -D
-```
-
-
-## Adding Content
-
-Use the following command to create a new post:
-
-```
-./new_post.sh "Post Title"
-```
+The deployment script uses the version in the checked-out commit. A missing
+or mismatched binary stops the build before the live files change. Cron
+retries on the next run. Keep older versions available for rollbacks.
