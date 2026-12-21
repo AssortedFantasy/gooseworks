@@ -65,12 +65,13 @@ push, even when Hugo hides the draft from the website.
    start as the day you created the draft. Leave `created` alone.
 2. Set `draft: false`. Check the title, description and tags.
 3. Restart the preview with `./hugo server` and check the homepage.
-4. Commit your final edits. Run `./publish.sh` from the post worktree.
+4. Commit your final edits. Run `./publish.sh` in the post worktree to review.
+5. When ready, run `./publish.sh --push`. It repeats the checks and asks
+   for confirmation before pushing to GitHub's `main`.
 
-Use `./publish.sh --check` for a rehearsal. It fetches GitHub's `main`,
-checks that the branch is ready and builds into a temporary directory. It
-shows the publication date, URL, commits and file changes, then stops.
-The regular command runs the same checks and asks before pushing.
+`./publish.sh` fetches GitHub's `main`, checks the branch and builds into a
+temporary directory. It shows the publication date, URL, commits and file
+changes, then stops without pushing.
 
 Review **all** the commits. Any site work or earlier drafts in the branch
 history will also be public. If the date is earlier than today, type that date

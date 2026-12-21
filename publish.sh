@@ -3,7 +3,7 @@ set -euo pipefail
 
 fail() { echo "$*" >&2; exit 1; }
 
-[[ $# == 0 || ( $# == 1 && $1 == --check ) ]] || fail "Usage: ./publish.sh [--check]"
+[[ $# == 0 || ( $# == 1 && $1 == --push ) ]] || fail "Usage: ./publish.sh [--push]"
 unset CDPATH
 cd "$(dirname "$0")"
 
@@ -55,7 +55,10 @@ echo '$ git log --oneline origin/main..HEAD'
 git --no-pager log --oneline "$base..$tip"
 echo '$ git diff --stat origin/main HEAD'
 git --no-pager diff --stat "$base" "$tip"
-[[ ${1:-} != --check ]] || exit 0
+if [[ ${1:-} != --push ]]; then
+    echo "Review only. Run ./publish.sh --push to publish."
+    exit 0
+fi
 
 echo "This sends all commits above origin/main to the public repository."
 if [[ $day == "$today" ]]; then

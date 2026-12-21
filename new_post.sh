@@ -51,8 +51,8 @@ Edit $post/index.md. To save a draft locally, run
   git commit -m "Draft $slug"
 
 To publish, set date and draft: false, then commit your final edits.
-  ./publish.sh --check
-  ./publish.sh
+  ./publish.sh         # Review the date, URL and changes
+  ./publish.sh --push  # Confirm and push to main
 
 See WRITING.md for the Git commands and cleanup.
 GUIDE
