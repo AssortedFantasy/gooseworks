@@ -3,7 +3,8 @@
 ## Local checkouts
 
 On Linux x86-64 (including Ubuntu on WSL), install Git, curl, tar and
-coreutils. Keep the site and post worktrees together under `~/gooseworks/`.
+coreutils. The publishing checks also use Python 3 (standard library only).
+Keep the site and post worktrees together under `~/gooseworks/`.
 For a fresh checkout, run
 
 ```sh

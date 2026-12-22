@@ -71,8 +71,9 @@ push, even when Hugo hides the draft from the website.
 
 ## Publish from the post worktree
 
-1. Set `date` to the publication day in `YYYY-MM-DD` format. Both dates
-   start as the day you created the draft. Leave `created` alone.
+1. For a new post, set `date` to the publication day. For a revision, keep
+   the original `date` and use `lastmod` for a substantial update. Leave
+   `created` alone. Use `YYYY-MM-DD` for all three fields.
 2. Set `draft: false`. Check the title, description and tags.
 3. Restart the preview with `./hugo server` and check the homepage.
 4. Commit your final edits. Run `./publish.sh` in the post worktree to review.
@@ -83,10 +84,13 @@ push, even when Hugo hides the draft from the website.
 temporary directory. It shows the publication date, URL, commits and file
 changes, then stops without pushing.
 
+The script checks that changes under `content/posts/` stay in one post folder.
+It rejects an empty article and checks local links and images in the rendered
+body. It doesn't contact external sites or check section anchors.
+
 Review **all** the commits. Any site work or earlier drafts in the branch
-history will also be public. If the date is earlier than today, type that date
-to confirm it's intentional. A future date, a dirty checkout or multiple
-edited posts will stop the script.
+history will also be public. For a new post dated before today, type that
+date to confirm it's intentional. Revisions get a yes/no confirmation.
 
 ### What the Git commands do
 

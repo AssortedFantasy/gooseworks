@@ -1,13 +1,15 @@
-# gooseworks
+# [Gooseworks.ca](https://gooseworks.ca/)
 
-Personal website built with Hugo. See [WRITING.md](WRITING.md) to start
-and publish a post or [SETUP.md](SETUP.md) for Hugo and deployment.
+Jehanzeb Mirza’s personal blog, built with Hugo.
 
-# TODO
-- [X] Start using hugo
-- [ ] CC licensing
-- [ ] Images and styling
-- [ ] Blog posts
-- [ ] Fix archives
-- [ ] Fix about page
-- [ ] Make search actually work
+## Repository map
+
+- [content/posts/](content/posts/) — one folder per post, with its Markdown and images
+- [archetypes/](archetypes/) — templates for new content
+- [layouts/](layouts/) — page templates, feeds and search index
+- [assets/](assets/) — CSS, JavaScript and branding
+- [static/](static/) — fonts and images copied as-is
+- [hugo.toml](hugo.toml) — site configuration
+- [new_post.sh](new_post.sh) and [publish.sh](publish.sh) — draft and publish posts
+
+See [Writing](WRITING.md) for drafting and publishing or [Setup](SETUP.md) for local development and deployment.

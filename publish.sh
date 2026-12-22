@@ -19,25 +19,45 @@ base=$(git rev-parse origin/main)
 git merge-base --is-ancestor "$base" "$tip" ||
     fail "Update this worktree with git merge origin/main, review the result and retry."
 
-# Branch names can be abbreviated, e.g. post/rsa owns how-rsa-works.
-post=$(git diff --find-renames --diff-filter=AM --name-only "$base" "$tip" -- content/posts |
-    sed -n '\|^content/posts/[^/]*/index\.md$|p')
-[[ -n $post && $post != *$'\n'* ]] ||
-    fail "Expected one new or edited post. Review git diff --stat origin/main HEAD."
-slug=$(basename "$(dirname "$post")")
+# Count whole bundles, including deleted files and both sides of a rename.
+slug=$(git -c core.quotePath=false diff --no-renames --name-only "$base" "$tip" -- content/posts/ |
+    cut -d/ -f3 | sort -u)
+[[ $slug =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] ||
+    fail "Expected changes in one post folder. Review git diff --stat origin/main HEAD."
+post="content/posts/$slug/index.md"
+[[ -f $post ]] || fail "Missing $post. Use a separate site change to remove a post."
 
 # Read the explicit fields in the post template. Hugo can infer a missing date.
 field() {
-    awk -v key="$1:" 'NR == 1 { if ($0 != "---") exit; next }
+    awk -v key="$1:" '{ sub(/\r$/, "") }
+        NR == 1 { if ($0 != "---") exit; next }
         /^---$/ { exit }
-        $1 == key && /^[a-z]/ { print $2; exit }' "$post"
+        $1 == key && /^[a-z]/ {
+            sub(/^[a-z]+:[[:space:]]*/, "")
+            sub(/[[:space:]]*(#.*)?$/, "")
+            print
+            exit
+        }'
 }
-[[ $(field draft) == false ]] || fail "Set draft: false in $post before publishing."
-day=$(field date)
-[[ $day =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] && date -d "$day" >/dev/null 2>&1 ||
-    fail "Set date: YYYY-MM-DD in $post to a valid publication day."
+[[ $(field draft < "$post") == false ]] || fail "Set draft: false in $post before publishing."
+day=$(field date < "$post")
+[[ -n $day ]] || fail "Set date: YYYY-MM-DD in $post."
+for key in date created lastmod; do
+    value=$(field "$key" < "$post")
+    [[ -n $value ]] || continue
+    [[ $value =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] && date -d "$value" >/dev/null 2>&1 ||
+        fail "Use a valid YYYY-MM-DD for $key in $post."
+done
 today=$(date +%F)
 [[ $day > $today ]] && fail "The publication date $day is in the future."
+
+action=Publish
+if previous=$(git show "$base:$post" 2>/dev/null) && [[ $(field draft <<< "$previous") != true ]]; then
+    action=Update
+    original=$(field date <<< "$previous")
+    [[ $day == "${original%%T*}" ]] ||
+        fail "Keep the original publication date (${original%%T*}). Use lastmod for revisions."
+fi
 
 output=$(mktemp -d)
 trap 'rm -rf -- "$output"' EXIT
@@ -46,9 +66,10 @@ if ! build=$(./hugo --minify --panicOnWarning --printPathWarnings -d "$output" 2
 fi
 url="/posts/${day:0:4}/$slug/"
 [[ -s "$output${url}index.html" ]] || fail "Hugo did not generate $url. Check $post."
+python3 scripts/check_post.py "$output" "$url"
 
-printf '\n%s  %s  %s\n' "$branch" "$day" "$url"
-if [[ $day != "$today" && $day == "$(field created)" ]]; then
+printf '\n%s  %s  %s  %s\n' "$action" "$branch" "$day" "$url"
+if [[ $action == Publish && $day != "$today" && $day == "$(field created < "$post")" ]]; then
     echo "The publication date still matches the original draft date. Check it before pushing."
 fi
 echo '$ git log --oneline origin/main..HEAD'
@@ -61,8 +82,8 @@ if [[ ${1:-} != --push ]]; then
 fi
 
 echo "This sends all commits above origin/main to the public repository."
-if [[ $day == "$today" ]]; then
-    read -r -p "Publish to main? [y/N] " answer && [[ $answer == [yY] ]] || fail "Cancelled."
+if [[ $action == Update || $day == "$today" ]]; then
+    read -r -p "$action on main? [y/N] " answer && [[ $answer == [yY] ]] || fail "Cancelled."
 else
     read -r -p "Type $day to publish with this date: " answer && [[ $answer == "$day" ]] || fail "Cancelled."
 fi
