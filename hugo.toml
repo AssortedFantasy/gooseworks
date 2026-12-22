@@ -2,6 +2,12 @@ baseURL = 'https://gooseworks.ca/'
 locale = 'en-CA'
 title = 'Gooseworks'
 
+[params]
+  author = "Jehanzeb Mirza"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
 [taxonomies]
   tag = "tags"
 

@@ -1,0 +1,7 @@
+<article class="entry">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    {{ $summary := or .Description (index (split (htmlUnescape .Plain) "\n") 0 | truncate 120) }}
+    {{ with $summary }}<p>{{ . }}</p>{{ end }}
+    {{ partial "post-tags.html" . }}
+</article>

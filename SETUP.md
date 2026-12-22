@@ -31,6 +31,18 @@ release SHA-256 checksum before installing the binary under
 `~/.local/share/gooseworks/hugo/<version>/hugo`. Worktrees share that cache.
 Bare `hugo` still runs the system package. The site uses plain CSS.
 
+## Design and search
+
+Hugo bundles three files from `assets/css/` into one stylesheet. Edit
+`main.css` for the layout, colours and post list, `prose.css` for article
+content, and `fonts.css` for the local fonts in `static/fonts/`. The fonts
+are Latin WOFF2 subsets from Google Fonts with their licenses alongside.
+
+`layouts/home.json` builds the post index at `/index.json`. It uses the
+same `post-entry.html` partial as the homepage. The browser loads the index
+on the first search and filters it locally. Previewing with `-D` includes
+drafts in both the listing and search.
+
 ## Check a change
 
 Build both modes in fresh directories so stale drafts cannot affect the result.

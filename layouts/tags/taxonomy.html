@@ -1,10 +1,8 @@
 {{ define "main" }}
-<h1>{{ .Title }}</h1>
-<div class="tags-cloud">
+<h1 class="label">{{ .Title }}</h1>
+<div class="tags">
     {{ range .Pages.ByTitle }}
-    <div class="tag-item">
-        <a href="{{ .RelPermalink }}">{{ .LinkTitle }} <span class="tag-count">({{ len .Pages }})</span></a>
-    </div>
+    <a href="{{ .RelPermalink }}">{{ .LinkTitle }} ({{ len .Pages }})</a>
     {{ else }}
     <p>No posts have tags yet.</p>
     {{ end }}

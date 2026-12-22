@@ -1,0 +1,43 @@
+.prose { font: clamp(1.0625rem, 2.45vw, 1.25rem)/1.6 var(--body); }
+.prose > * { margin-block: 0; }
+.prose > * + * { margin-top: 1em; }
+.prose :is(h1, h2, h3, h4, h5, h6) { color: var(--accent); }
+.prose :is(h1, h2) { font-size: 1.45em; }
+.prose h3 { font-size: 1.2em; }
+.prose :is(h1, h2, h3, h4, h5, h6) + * { margin-top: .65em; }
+.prose a { color: var(--accent); text-decoration: underline; text-underline-offset: .16em; }
+.prose :is(ul, ol) { padding-left: 1.4em; }
+.prose blockquote { margin-inline: 0; border-left: 3px solid var(--accent); padding-left: 1em; }
+.prose img { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+.prose p:has(> img + img) { display: flex; flex-wrap: wrap; justify-content: space-evenly; gap: 1em; }
+
+.prose .katex:has(> math[display=block]) {
+  display: block;
+  overflow: auto hidden;
+  padding-block: .25em;
+}
+.prose math[display=block] { font-size: 1.1em; min-width: max-content; }
+.prose mtable { border-spacing: 0 .15em; }
+.prose mtd { padding: .2em 0; }
+
+/* Keep data tables separate from the tables Hugo uses for line numbers. */
+.prose > table {
+  display: block;
+  max-width: 100%;
+  width: fit-content;
+  margin-inline: auto;
+  overflow-x: auto;
+  overflow-wrap: normal;
+  border-collapse: collapse;
+  font-size: .9em;
+  font-variant-numeric: tabular-nums;
+}
+.prose > table :is(th, td) { border: 1px solid var(--line); padding: .4em .7em; }
+.prose > table th { color: var(--accent); background: #f5eee2; }
+.prose > table tr:nth-child(even) { background: #fffaf2; }
+
+.prose code { font: .85em/1.6 var(--mono); }
+.prose :not(pre) > code { background: #f5eee2; padding: .1em .25em; }
+.prose :is(.highlight, pre) { overflow-x: auto; }
+.prose > pre, .prose .highlight { padding: .8em; border: 1px solid var(--line); background: white; }
+.prose .highlight pre { margin: 0; }

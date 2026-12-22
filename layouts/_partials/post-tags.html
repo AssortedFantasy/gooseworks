@@ -1,7 +1,7 @@
 {{ with .GetTerms "tags" }}
-<div class="post-tags">
+<div class="tags">
     {{ range . }}
-    <a class="tag" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>
+    <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
     {{ end }}
 </div>
 {{ end }}

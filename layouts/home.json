@@ -1,0 +1,7 @@
+{{- $index := slice -}}
+{{- range where site.RegularPages "Section" "posts" -}}
+    {{- $tags := delimit (.Params.tags | default slice) " " -}}
+    {{- $text := delimit (slice .Title .Description $tags (htmlUnescape .Plain)) " " -}}
+    {{- $index = $index | append (dict "text" (lower $text) "entry" (partial "post-entry.html" .)) -}}
+{{- end -}}
+{{- $index | jsonify -}}

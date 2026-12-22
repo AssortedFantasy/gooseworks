@@ -1,4 +1,14 @@
-<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-  <rect width="32" height="32" fill="#2c3e50"/>
-  <text x="16" y="22" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="white">G</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 70">
+  <rect width="92" height="70" fill="#932d22"/>
+  <g fill="#fffaf2">
+    <path d="M3 35Q14 37 24 34C38 30 44 30 56 36C59 36 60 32 59 26L57 14C56 6 62 1 70 2Q78 2 81 9L91 14L90 16L79 16C73 16 69 19 70 27C71 35 77 43 72 51C65 64 29 60 19 52L10 45L1 42L9 41Z"/>
+    <path d="M18 61Q36 62 70 60L84 61Q67 64 18 62ZM35 66H63L46 68Z"/>
+  </g>
+  <g fill="#932d22">
+    <circle cx="73" cy="8.6" r="1.65"/>
+    <path d="M61 11C65 8 66 13 73 13Q64 18 66 23Q62 22 61 11M18 37C32 34 44 30 56 39Q62 44 67 42C62 56 43 53 28 49L17 45Q32 46 36 43ZM22 52Q40 58 65 53C58 59 32 60 22 52"/>
+  </g>
+  <g fill="#fffaf2">
+    <path d="M12 38C32 37 43 30 57 43Q41 39 33 42Q19 44 12 38ZM22 44C35 45 41 39 56 45Q40 43 36 47Q27 47 22 44ZM34 48Q44 44 56 47Q39 52 34 48Z"/>
+  </g>
 </svg>
