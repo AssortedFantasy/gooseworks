@@ -32,10 +32,10 @@ h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
 }
 
-/* Fade both layers at the edges of the reading column. */
+/* Keep the graph paper and artwork still, fading at the reading column. */
 body::before, .watermarks {
   --edge: calc((100% - var(--measure)) / 2);
-  position: absolute;
+  position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: -1;
@@ -55,6 +55,7 @@ body::before {
 
 .watermarks {
   --fade: calc(var(--edge) * .44);
+  --inset: calc(var(--edge) * .35 - 5rem);
   overflow: hidden;
   opacity: .04;
 }
@@ -69,20 +70,20 @@ body::before {
 .watermarks::before {
   background-image: url(../images/maple.svg);
   aspect-ratio: 300 / 316;
-  width: clamp(285px, 45vw, 490px);
-  top: 83px;
-  left: 0;
-  translate: -58%;
+  width: min(clamp(285px, 45vw, 490px), 62vh);
+  top: 50%;
+  left: var(--inset);
+  translate: -50% -50%;
   rotate: 18deg;
 }
 
 .watermarks::after {
   background-image: url(../images/gear.svg);
   aspect-ratio: 1;
-  width: clamp(300px, 47vw, 510px);
-  top: 122px;
-  right: 0;
-  translate: 67%;
+  width: min(clamp(300px, 47vw, 510px), 68vh);
+  top: 56%;
+  right: var(--inset);
+  translate: 50% -50%;
   rotate: 7deg;
 }
 
