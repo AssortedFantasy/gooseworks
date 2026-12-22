@@ -1,0 +1,1 @@
+{{ return (or .Description (index (split (htmlUnescape .Plain) "\n") 0 | truncate 120)) }}

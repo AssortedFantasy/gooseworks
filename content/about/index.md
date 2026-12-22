@@ -2,7 +2,7 @@
 title: "About"
 date: 2025-07-27
 draft: false
-description: "About GooseWorks"
+description: "Meet Jehanzeb Mirza, the Canadian behind Gooseworks, and see how he hosts the blog on a mini PC at home."
 ---
 
 ## About GooseWorks

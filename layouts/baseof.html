@@ -3,20 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    {{ $title := cond .IsHome site.Title .Title }}
-    {{ $description := or .Description site.Params.description site.Title }}
-    <title>{{ $title }}{{ if not .IsHome }} - {{ site.Title }}{{ end }}</title>
-    <meta name="description" content="{{ $description }}">
-    <meta name="author" content="{{ site.Params.author | default site.Title }}">
-
-    <meta property="og:title" content="{{ $title }}">
-    <meta property="og:description" content="{{ $description }}">
-    <meta property="og:type" content="{{ if and .IsPage (eq .Section "posts") }}article{{ else }}website{{ end }}">
-    <meta property="og:url" content="{{ .Permalink }}">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="{{ $title }}">
-    <meta name="twitter:description" content="{{ $description }}">
-
+    {{ partial "metadata.html" . }}
     {{ $favicon := resources.Get "favicon.svg" | fingerprint }}
     <link rel="icon" type="image/svg+xml" href="{{ $favicon.RelPermalink }}">
     {{ $styles := slice (resources.Get "css/fonts.css") (resources.Get "css/main.css") (resources.Get "css/prose.css") }}
@@ -24,10 +11,6 @@
     <link rel="stylesheet" href="{{ $style.RelPermalink }}">
     {{ $search := resources.Get "js/search.js" | minify | fingerprint }}
     <script defer src="{{ $search.RelPermalink }}"></script>
-    {{ $feed := cond .IsHome (site.GetPage "/posts") . }}
-    {{ with $feed.OutputFormats.Get "rss" }}
-    <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
-    {{ end }}
 </head>
 <body>
     <div class="watermarks" aria-hidden="true"></div>

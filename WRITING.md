@@ -49,6 +49,12 @@ no blank line between them to display them side by side when space allows.
 Hugo publishes referenced images and leaves unused bundle files out of the
 site. Check direct download links in the build before publishing.
 
+Write a short `description` for the post list, search engines and link
+previews. If you leave it blank, Gooseworks uses the opening line.
+Shared links use the Gooseworks card by default. For a custom preview,
+put a 1200 × 630 `cover.jpg` or `cover.png` beside `index.md`. Hugo publishes
+the cover even if you don't embed it in the post.
+
 ## Save a draft locally
 
 Run these in the post worktree. Review the staged files before committing.

@@ -1,9 +1,11 @@
 baseURL = 'https://gooseworks.ca/'
 locale = 'en-CA'
 title = 'Gooseworks'
+enableRobotsTXT = true
 
 [params]
   author = "Jehanzeb Mirza"
+  description = "Jehanzeb Mirza writes about mathematics, computer hardware and software on Gooseworks."
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
@@ -49,3 +51,11 @@ title = 'Gooseworks'
     path = "/posts/**"
   [cascade.build]
     publishResources = false
+
+# The homepage already lists every post and is the canonical URL for /posts/.
+[[cascade]]
+  [cascade.target]
+    kind = "section"
+    path = "/posts"
+  [cascade.sitemap]
+    disable = true

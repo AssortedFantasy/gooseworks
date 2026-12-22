@@ -43,6 +43,16 @@ same `post-entry.html` partial as the homepage. The browser loads the index
 on the first search and filters it locally. Previewing with `-D` includes
 drafts in both the listing and search.
 
+## Metadata and feeds
+
+`layouts/_partials/metadata.html` generates the page description, canonical
+URL, link preview and article data. The default card is `assets/share.png`.
+The homepage lists every post, so `/posts/` points to `/` as its canonical
+URL and stays out of `/sitemap.xml`. Both pages still work.
+
+The posts feed lives at `/posts/index.xml`. Existing subscriptions to
+`/index.xml` get the same feed. Each individual tag links to its own feed.
+
 ## Check a change
 
 Build both modes in fresh directories so stale drafts cannot affect the result.
