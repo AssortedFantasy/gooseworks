@@ -17,8 +17,8 @@
     <meta name="twitter:title" content="{{ $title }}">
     <meta name="twitter:description" content="{{ $description }}">
 
-    {{ $goose := resources.Get "goose.svg" | fingerprint }}
-    <link rel="icon" type="image/svg+xml" href="{{ $goose.RelPermalink }}">
+    {{ $favicon := resources.Get "favicon.svg" | fingerprint }}
+    <link rel="icon" type="image/svg+xml" href="{{ $favicon.RelPermalink }}">
     {{ $styles := slice (resources.Get "css/fonts.css") (resources.Get "css/main.css") (resources.Get "css/prose.css") }}
     {{ $style := $styles | resources.Concat "css/site.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $style.RelPermalink }}">
@@ -34,6 +34,7 @@
     <header class="masthead">
         <div class="bar">
             <a class="brand" href="{{ site.Home.RelPermalink }}">
+                {{ $goose := resources.Get "goose.svg" | fingerprint }}
                 <img src="{{ $goose.RelPermalink }}" alt="" width="92" height="70">
                 {{ site.Title }}
             </a>
