@@ -18,7 +18,7 @@ unset CDPATH
 cd "$(dirname "$0")"
 slug=$1
 branch="post/$slug"
-worktree="../gooseworks-$slug"
+worktree="../$slug"
 post="content/posts/$slug"
 
 if [[ -e $post || -L $post ]]; then

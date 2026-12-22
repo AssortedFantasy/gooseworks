@@ -1,11 +1,23 @@
 # Working on Gooseworks
 
-## Preview a checkout
+## Local checkouts
 
 On Linux x86-64 (including Ubuntu on WSL), install Git, curl, tar and
-coreutils. From the repository root, run
+coreutils. Keep the site and post worktrees together under `~/gooseworks/`.
+For a fresh checkout, run
 
 ```sh
+git clone https://github.com/AssortedFantasy/gooseworks.git ~/gooseworks/site
+```
+
+Run Git and Hugo commands inside a checkout. From `~/gooseworks/site`,
+`./new_post.sh my-post` creates `~/gooseworks/my-post` on branch
+`post/my-post`. Run `git worktree list` in either checkout to see them all.
+
+## Preview a checkout
+
+```sh
+cd ~/gooseworks/site
 ./hugo version
 ./hugo server -D
 ```

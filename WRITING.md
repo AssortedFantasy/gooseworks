@@ -3,9 +3,11 @@
 ## Start a post
 
 Start in the site checkout. Replace `my-post` with a short slug like
-`cerebras`. Use lowercase letters, numbers and hyphens.
+`cerebras`. Use lowercase letters, numbers and hyphens. Choose a name
+that isn't already a directory under `~/gooseworks/`.
 
 ```sh
+cd ~/gooseworks/site
 ./new_post.sh my-post
 ```
 
@@ -13,8 +15,8 @@ The script prints and runs these commands. To do it by hand, run them
 instead of the script.
 
 ```sh
-git worktree add -b post/my-post ../gooseworks-my-post HEAD
-cd ../gooseworks-my-post
+git worktree add -b post/my-post ../my-post HEAD
+cd ../my-post
 ./hugo new posts/my-post
 ```
 
@@ -34,7 +36,7 @@ The script can only change its own directory. After it finishes, run the
 `git worktree list`.
 
 ```sh
-cd ../gooseworks-my-post
+cd ~/gooseworks/my-post
 ./hugo server -D
 ```
 
@@ -113,9 +115,9 @@ remove the finished worktree and its merged branch. The article remains
 in `main`.
 
 ```sh
-cd ../gooseworks
+cd ~/gooseworks/site
 git switch main
-git worktree remove ../gooseworks-my-post
+git worktree remove ../my-post
 git branch -d post/my-post
 ```
 
