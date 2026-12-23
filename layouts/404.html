@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>404 · Page not found - {{ site.Title }}</title>
+    {{ $favicon := resources.Get "favicon.svg" | fingerprint }}
+    <link rel="icon" type="image/svg+xml" href="{{ $favicon.RelPermalink }}">
+    {{ $styles := slice (resources.Get "css/fonts.css") (resources.Get "css/404.css") }}
+    {{ $style := $styles | resources.Concat "css/404.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+</head>
+<body>
+    <div class="paper" aria-hidden="true"></div>
+    <a class="brand" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+    <main>
+        <div class="scene" role="img" aria-label="404 — a goose dives for the missing page, webbed feet in the air">
+            <span>4</span>
+            {{ $goose := resources.Get "diving-goose.svg" | fingerprint }}
+            <img src="{{ $goose.RelPermalink }}" width="120" height="115" alt="">
+            <span>4</span>
+        </div>
+        <h1>A wild goose chase.</h1>
+        <p>We couldn’t find that page.</p>
+        <a class="home" href="{{ site.Home.RelPermalink }}"><span aria-hidden="true">←</span> Back to all posts</a>
+    </main>
+</body>
+</html>
